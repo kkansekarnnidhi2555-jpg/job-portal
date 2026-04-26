@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Jobs</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">JobPortal</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="jobs.html">Jobs</a>
+            <a href="post-job.html">Post Job</a>
+            <a href="profile.html">Profile</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <a href="login.html" class="btn-primary">Login</a>
+
+    </nav>
+
+    <!-- TOP FILTER BAR -->
+    <div class="top-filter">
+
+        <input type="text" id="search-title" placeholder="🔍 Designer" oninput="applyFilters()">
+
+        <input type="text" id="search-location" placeholder="📍 Location" oninput="applyFilters()">
+
+        <select>
+            <option>Experience</option>
+            <option>Fresher</option>
+            <option>1–3 yrs</option>
+        </select>
+
+        <select>
+            <option>Per month</option>
+            <option>Per year</option>
+        </select>
+
+    </div>
+
+
+    <!-- MAIN LAYOUT -->
+    <div class="jobs-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="filters-sidebar">
+            <div class="filters-sidebar-header">
+                <strong class="filters-sidebar-heading">Filters</strong>
+                <button class="btn btn-ghost btn-sm" onclick="clearFilters()">Clear all</button>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Job Type</div>
+                <label class="filter-option"><input type="checkbox"> Full-time <span
+                        class="filter-option-count">4,820</span></label>
+                <label class="filter-option"><input type="checkbox"> Part-time <span
+                        class="filter-option-count">1,240</span></label>
+                <label class="filter-option"><input type="checkbox"> Contract <span
+                        class="filter-option-count">980</span></label>
+                <label class="filter-option"><input type="checkbox"> Freelance <span
+                        class="filter-option-count">560</span></label>
+                <label class="filter-option"><input type="checkbox"> Internship <span
+                        class="filter-option-count">320</span></label>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Location</div>
+                <label class="filter-option"><input type="checkbox"> Remote <span
+                        class="filter-option-count">3,100</span></label>
+                <label class="filter-option"><input type="checkbox"> On-site <span
+                        class="filter-option-count">6,800</span></label>
+                <label class="filter-option"><input type="checkbox"> Hybrid <span
+                        class="filter-option-count">2,484</span></label>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Category</div>
+                <label class="filter-option"><input type="checkbox"> Engineering <span
+                        class="filter-option-count">2,840</span></label>
+                <label class="filter-option"><input type="checkbox"> Design <span
+                        class="filter-option-count">1,205</span></label>
+                <label class="filter-option"><input type="checkbox"> Marketing <span
+                        class="filter-option-count">980</span></label>
+                <label class="filter-option"><input type="checkbox"> Sales <span
+                        class="filter-option-count">1,450</span></label>
+                <label class="filter-option"><input type="checkbox"> Data & AI <span
+                        class="filter-option-count">1,120</span></label>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Salary Range</div>
+                <div class="range-inputs">
+                    <input type="number" placeholder="Min" value="" id="sal-min">
+                    <span>—</span>
+                    <input type="number" placeholder="Max" value="" id="sal-max">
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-full mt-2" onclick="applyFilters()">Apply Filters</button>
+        </aside>
+
+
+
+        <!-- JOB LIST -->
+        <div class="jobs-section">
+
+            <h2>Recommended jobs</h2>
+
+            <div class="job-grid">
+
+                <div class="job-card">
+                    <div class="job-card-inner1">
+                        <div class="card-top">
+                            <span class="date">20 May, 2023</span>
+                            <span class="bookmark1"></span>
+                        </div>
+                        <p class="company">Amazon</p>
+                        <h3>Frontend Developer</h3>
+                        <div class="tags">
+                            <span>Part-time</span>
+                            <span>Senior level</span>
+                            <span>Remote</span>
+                            <span>Project work</span>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <div>
+                            <h4>20,000 Rs /month</h4>
+                            <p>Bangalore, India</p>
+                        </div>
+                        <a href="job-details.html" class="details-btn">Details</a>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-card-inner2">
+                        <div class="card-top">
+                            <span class="date">20 May, 2023</span>
+                            <span class="bookmark2"></span>
+                        </div>
+                        <p class="company">Google</p>
+                        <h3>Graphic Designer</h3>
+                        <div class="tags">
+                            <span>Part-time</span>
+                            <span>Senior level</span>
+                            <span>Remote</span>
+                            <span>Project work</span>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <div>
+                            <h4>30,000 Rs /month</h4>
+                            <p>Goa, India</p>
+                        </div>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-card-inner3">
+                        <div class="card-top">
+                            <span class="date">20 May, 2023</span>
+                            <span class="bookmark3"></span>
+                        </div>
+                        <p class="company">Google</p>
+                        <h3>Full-Stack Developer</h3>
+                        <div class="tags">
+                            <span>Part-time</span>
+                            <span>Senior level</span>
+                            <span>On-site</span>
+                            <span>Project work</span>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <div>
+                            <h4>40,000 Rs /month</h4>
+                            <p>Mumbai, India</p>
+                        </div>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-card-inner4">
+                        <div class="card-top">
+                            <span class="date">20 May, 2023</span>
+                            <span class="bookmark4"></span>
+                        </div>
+                        <p class="company">Google</p>
+                        <h3>Industrial Designer</h3>
+                        <div class="tags">
+                            <span>Part-time</span>
+                            <span>Senior level</span>
+                            <span>Remote</span>
+                            <span>Project work</span>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <div>
+                            <h4>45,000 Rs /month</h4>
+                            <p>Delhi, India</p>
+                        </div>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-card-inner5">
+                        <div class="card-top">
+                            <span class="date">20 May, 2023</span>
+                            <span class="bookmark5"></span>
+                        </div>
+                        <p class="company">Google</p>
+                        <h3>Software Engineer</h3>
+                        <div class="tags">
+                            <span>Full-time</span>
+                            <span>Senior level</span>
+                            <span>On-site</span>
+                            <span>Project work</span>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <div>
+                            <h4>50,000 Rs /month</h4>
+                            <p>Pune, India</p>
+                        </div>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-card-inner6">
+                        <div class="card-top">
+                            <span class="date">20 May, 2023</span>
+                            <span class="bookmark6"></span>
+                        </div>
+                        <p class="company">Google</p>
+                        <h3>Cloud Architect</h3>
+                        <div class="tags">
+                            <span>Full-time</span>
+                            <span>Senior level</span>
+                            <span>Hybrid</span>
+                            <span>Project work</span>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <div>
+                            <h4>60,000 Rs /month</h4>
+                            <p>Hyderabad, India</p>
+                        </div>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-card-inner1">
+                        <div class="card-top">
+                            <span class="date">22 May, 2023</span>
+                            <span class="bookmark1"></span>
+                        </div>
+                        <p class="company">Amazon</p>
+                        <h3>UX/UI Designer</h3>
+                        <div class="tags">
+                            <span>Full-time</span>
+                            <span>Mid level</span>
+                            <span>On-site</span>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <div>
+                            <h4>45,000 Rs /month</h4>
+                            <p>Chennai, India</p>
+                        </div>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-card-inner5">
+                        <div class="card-top">
+                            <span class="date">25 May, 2023</span>
+                            <span class="bookmark2"></span>
+                        </div>
+                        <p class="company">Google</p>
+                        <h3>Data Scientist</h3>
+                        <div class="tags">
+                            <span>Full-time</span>
+                            <span>Senior level</span>
+                            <span>Hybrid</span>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <div>
+                            <h4>80,000 Rs /month</h4>
+                            <p>Gurgaon, India</p>
+                        </div>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+                
+                <div class="job-card">
+                    <div class="job-card-inner3">
+                        <div class="card-top">
+                            <span class="date">28 May, 2023</span>
+                            <span class="bookmark1"></span>
+                        </div>
+                        <p class="company">Amazon</p>
+                        <h3>Backend Developer</h3>
+                        <div class="tags">
+                            <span>Contract</span>
+                            <span>Mid level</span>
+                            <span>Remote</span>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <div>
+                            <h4>55,000 Rs /month</h4>
+                            <p>Noida, India</p>
+                        </div>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const urlTitle = params.get('title');
+        const urlLoc = params.get('location');
+        const urlCategory = params.get('category');
+        
+        if (urlTitle) document.getElementById('search-title').value = urlTitle;
+        if (urlLoc) document.getElementById('search-location').value = urlLoc;
+        
+        if (urlCategory) {
+            const filterSections = document.querySelectorAll('.filters-sidebar .filter-section');
+            if (filterSections.length > 2) {
+                const catCheckboxes = filterSections[2].querySelectorAll('input[type="checkbox"]');
+                catCheckboxes.forEach(cb => {
+                    if (cb.parentElement.textContent.trim().toLowerCase().includes(urlCategory.toLowerCase())) {
+                        cb.checked = true;
+                    }
+                });
+            }
+        }
+        
+        applyFilters();
+    });
+
+    function applyFilters() {
+        const searchTitle = document.getElementById('search-title').value.toLowerCase();
+        const searchLocation = document.getElementById('search-location').value.toLowerCase();
+        
+        const filterSections = document.querySelectorAll('.filters-sidebar .filter-section');
+        
+        const jobTypeCheckboxes = filterSections[0].querySelectorAll('input[type="checkbox"]:checked');
+        const jobTypes = Array.from(jobTypeCheckboxes).map(cb => cb.parentElement.textContent.trim().split(' ')[0].toLowerCase());
+        
+        const locCheckboxes = filterSections[1].querySelectorAll('input[type="checkbox"]:checked');
+        const locTypes = Array.from(locCheckboxes).map(cb => cb.parentElement.textContent.trim().split(' ')[0].toLowerCase());
+
+        const catCheckboxes = filterSections[2].querySelectorAll('input[type="checkbox"]:checked');
+        const catTypes = Array.from(catCheckboxes).map(cb => cb.parentElement.textContent.trim().split(' ')[0].toLowerCase());
+
+        const minSal = parseInt(document.getElementById('sal-min').value) || 0;
+        const maxSal = parseInt(document.getElementById('sal-max').value) || Infinity;
+
+        const jobCards = document.querySelectorAll('.job-card');
+        
+        jobCards.forEach(card => {
+            let showCard = true;
+            
+            const title = card.querySelector('h3').textContent.toLowerCase();
+            const companyLocationText = card.querySelector('.card-bottom p').textContent.toLowerCase();
+            const tagsText = Array.from(card.querySelectorAll('.tags span')).map(span => span.textContent.toLowerCase()).join(' ');
+            const salaryText = card.querySelector('.card-bottom h4').textContent;
+            
+            const salaryMatch = salaryText.replace(/,/g, '').match(/(\d+)/);
+            const salary = salaryMatch ? parseInt(salaryMatch[1]) : 0;
+
+            if (searchTitle && !title.includes(searchTitle)) showCard = false;
+            if (searchLocation && !companyLocationText.includes(searchLocation)) showCard = false;
+            
+            if (jobTypes.length > 0) {
+                const matchesType = jobTypes.some(type => tagsText.includes(type.replace('-', ' ')));
+                if (!matchesType) showCard = false;
+            }
+
+            if (locTypes.length > 0) {
+                const matchesLoc = locTypes.some(loc => {
+                    if (loc === 'remote' && tagsText.includes('remote')) return true;
+                    if (loc === 'on-site' && tagsText.includes('on-site')) return true;
+                    if (loc === 'hybrid' && tagsText.includes('hybrid')) return true;
+                    return false; 
+                });
+                if (!matchesLoc) showCard = false;
+            }
+            
+            if (catTypes.length > 0) {
+                let isCatMatch = false;
+                catTypes.forEach(cat => {
+                    if (title.includes(cat) || tagsText.includes(cat)) isCatMatch = true;
+                    if (cat === 'engineering' && title.includes('engineer')) isCatMatch = true;
+                    if (cat === 'design' && title.includes('design')) isCatMatch = true;
+                });
+                if (!isCatMatch) showCard = false;
+            }
+
+            if (salary < minSal || salary > maxSal) showCard = false;
+            
+            card.style.display = showCard ? 'block' : 'none';
+        });
+    }
+
+    function clearFilters() {
+        document.getElementById('search-title').value = '';
+        document.getElementById('search-location').value = '';
+        
+        const checkboxes = document.querySelectorAll('.filters-sidebar input[type="checkbox"]');
+        checkboxes.forEach(cb => cb.checked = false);
+        
+        document.getElementById('sal-min').value = '';
+        document.getElementById('sal-max').value = '';
+        
+        // Remove URL search params
+        window.history.replaceState({}, '', 'jobs.html');
+        
+        applyFilters();
+    }
+</script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
+
+<style>
+    .filters-sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  align-self: start;
+  position: sticky;
+  top: 80px;
+}
+
+.filters-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.filters-sidebar-heading { font-size: 0.9375rem; font-weight: 600; }
+
+.filter-section { margin-bottom: 1.5rem; }
+.filter-section:last-child { margin-bottom: 0; }
+
+.filter-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 0;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  transition: color 0.15s;
+}
+
+.filter-option:hover { color: var(--ink); }
+
+.filter-option input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--accent);
+}
+
+.filter-option-count {
+  margin-left: auto;
+  font-size: 0.75rem;
+  background: var(--bg-warm);
+  color: var(--ink-faint);
+  padding: 0.1rem 0.5rem;
+  border-radius: 99px;
+}
+
+/* Salary range */
+.range-inputs {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.range-inputs input {
+  width: 90px;
+  padding: 0.4rem 0.625rem;
+  font-size: 0.8125rem;
+}
+</style>

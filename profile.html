@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Job Portal | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">JobPortal</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="jobs.html">Jobs</a>
+            <a href="post-job.html">Post Job</a>
+            <a href="profile.html">Profile</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <a href="login.html" class="btn-primary">Login</a>
+
+    </nav>
+
+<div class="page-wrapper">
+
+  <div class="header-card">
+    <div class="avatar">A</div>
+    <div class="header-info">
+      <h1 id="profile-name">...</h1>
+      <p class="subtitle" id="profile-headline">...</p>
+      <div class="contact-row">
+        <span>✉ <span id="profile-email">...</span></span>
+        <span>📞 <span id="profile-phone">...</span></span>
+        <span>📍 <span id="profile-location">...</span></span>
+        <span>🔗 <a href="#" id="profile-website">...</a></span>
+      </div>
+    </div>
+    <button class="edit-btn" onclick="openModal()">✏️ Edit Profile</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">👤 Profile</div>
+    <a href="applications.html" class="tab-link">
+      <div class="tab">📋 My Applications <span class="badge">5</span></div>
+    </a>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">About Me</div>
+      <p class="about-text" id="profile-about">...</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Details</div>
+      <div class="detail-row"><div class="detail-label">Experience Level</div><div class="detail-value">...</div></div>
+      <div class="detail-row"><div class="detail-label">Preferred Role</div><div class="detail-value" id="profile-role">...</div></div>
+      <div class="detail-row"><div class="detail-label">Work Mode</div><div class="detail-value" id="profile-mode">...</div></div>
+      <div class="detail-row"><div class="detail-label">Salary Expectation</div><div class="detail-value" id="profile-salary">...</div></div>
+    </div>
+  </div>
+
+  <div class="skills-card">
+    <div class="card-title">Skills</div>
+    <div class="tags" id="profile-skills">
+      <!-- Skills populated via JS -->
+    </div>
+  </div>
+
+  <div class="resume-card">
+    <div class="card-title">Resume / CV</div>
+    <div class="resume-file">
+      <div class="resume-icon">📄</div>
+      <div class="resume-meta">
+        <div class="filename" id="resume-filename">Resume.pdf</div>
+        <div class="filemeta" id="resume-filemeta">Upload your latest resume</div>
+      </div>
+      <div class="resume-actions">
+        <button class="btn-view">View</button>
+        <button class="btn-replace" onclick="document.getElementById('resume-input').click()">Replace</button>
+      </div>
+    </div>
+    <div class="upload-zone" onclick="document.getElementById('resume-input').click()" style="cursor:pointer;">
+      <div class="upload-arrow">⬆</div>
+      <strong>Upload new resume</strong>
+      <span>PDF, DOC or DOCX · Max 10MB</span>
+    </div>
+    <input type="file" id="resume-input" accept=".pdf,.doc,.docx" style="display: none;" onchange="handleResumeUpload(event)">
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h2>Edit Profile</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" id="input-fname" placeholder="e.g. John" /></div>
+      <div class="form-group"><label>Last Name</label><input type="text" id="input-lname" placeholder="e.g. Doe" /></div>
+    </div>
+    <div class="form-group"><label>Headline</label><input type="text" id="input-headline" placeholder="e.g. Software Engineer" /></div>
+    <div class="form-row">
+      <div class="form-group"><label>Email</label><input type="email" id="input-email" readonly style="background: #1e293b; cursor: not-allowed; opacity: 0.7;" title="Email cannot be changed" /></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="input-phone" placeholder="e.g. +1 234 567 890" /></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Location</label><input type="text" id="input-location" placeholder="e.g. New York, USA" /></div>
+      <div class="form-group"><label>Website</label><input type="url" id="input-website" placeholder="e.g. https://johndoe.com" /></div>
+    </div>
+
+    <hr class="modal-divider" />
+
+    <div class="form-group"><label>About Me</label>
+      <textarea id="input-about" placeholder="Write a short bio about yourself..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Preferred Role</label><input type="text" id="input-role" placeholder="e.g. Frontend Developer" /></div>
+      <div class="form-group"><label>Work Mode</label>
+        <select id="input-mode">
+          <option>Remote / Hybrid</option><option>Remote only</option>
+          <option>On-site</option><option>Hybrid</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Min Salary ($/yr)</label><input type="number" id="input-minsal" placeholder="e.g. 60000" /></div>
+      <div class="form-group"><label>Max Salary ($/yr)</label><input type="number" id="input-maxsal" placeholder="e.g. 100000" /></div>
+    </div>
+    <div class="form-group"><label>Skills (comma separated)</label>
+      <input type="text" id="input-skills" placeholder="e.g. React, Node.js, CSS" />
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+  function saveProfile() {
+    // Extract values
+    const fname = document.getElementById('input-fname').value;
+    const lname = document.getElementById('input-lname').value;
+    const headline = document.getElementById('input-headline').value;
+    const email = document.getElementById('input-email').value;
+    const phone = document.getElementById('input-phone').value;
+    const location = document.getElementById('input-location').value;
+    const website = document.getElementById('input-website').value;
+    const about = document.getElementById('input-about').value;
+    const role = document.getElementById('input-role').value;
+    const mode = document.getElementById('input-mode').value;
+    const minsal = document.getElementById('input-minsal').value;
+    const maxsal = document.getElementById('input-maxsal').value;
+    const skills = document.getElementById('input-skills').value;
+
+    // Update UI
+    document.getElementById('profile-name').textContent = `${fname} ${lname}`;
+    document.getElementById('profile-headline').textContent = headline;
+    document.getElementById('profile-email').textContent = email;
+    document.getElementById('profile-phone').textContent = phone;
+    document.getElementById('profile-location').textContent = location;
+    
+    const websiteEl = document.getElementById('profile-website');
+    websiteEl.textContent = website;
+    if (!website.startsWith('http')) {
+        websiteEl.href = 'https://' + website;
+    } else {
+        websiteEl.href = website;
+    }
+
+    document.getElementById('profile-about').textContent = about;
+    document.getElementById('profile-role').textContent = role;
+    document.getElementById('profile-mode').textContent = mode;
+    
+    const kFormatter = num => {
+      if(num >= 1000) return Math.floor(num/1000) + 'k';
+      return num;
+    };
+    document.getElementById('profile-salary').textContent = `$${kFormatter(minsal)} – $${kFormatter(maxsal)}/yr`;
+
+    const skillsContainer = document.getElementById('profile-skills');
+    skillsContainer.innerHTML = '';
+    skills.split(',').forEach(skill => {
+      if (skill.trim()) {
+        const span = document.createElement('span');
+        span.className = 'tag';
+        span.textContent = skill.trim();
+        skillsContainer.appendChild(span);
+      }
+    });
+
+    const btn = document.querySelector('.btn-save');
+    btn.textContent = '✓ Saved!';
+    btn.style.background = '#00b89a';
+    setTimeout(() => {
+      btn.textContent = 'Save Changes';
+      btn.style.background = '#76ffff';
+      closeModal();
+    }, 1200);
+  }
+  
+  function handleResumeUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+      document.getElementById('resume-filename').textContent = file.name;
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      document.getElementById('resume-filemeta').textContent = `Uploaded ${today} · ${sizeMB} MB`;
+    }
+  }
+  
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+<script src="js/auth.js"></script>
+</body>
+</html>
+
+<style>
+    /* ===============================
+   RESET
+=============================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ===============================
+   PAGE WRAPPER
+=============================== */
+.page-wrapper {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* ===============================
+   HEADER CARD
+=============================== */
+.header-card {
+   background: linear-gradient(180deg, #020617, #020c1f);
+  padding: 25px;
+  border-radius: 12px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  border: 1px solid #ddd;
+  position: relative;
+}
+
+.avatar {
+  width: 70px;
+  height: 70px;
+  background: #76ffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.header-info h1 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 13px;
+  color: #555;
+}
+
+.edit-btn {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  padding: 8px 14px;
+  border: 1px solid #76ffff;
+  background: #eaffff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===============================
+   TABS
+=============================== */
+.tabs {
+  display: flex;
+  margin-top: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.tab {
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tab.active {
+  border-bottom: 2px solid #76ffff;
+  font-weight: bold;
+}
+
+.tab .badge {
+  background: #76ffff;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 11px;
+  margin-left: 6px;
+}
+
+.tab-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===============================
+   TWO COLUMN
+=============================== */
+.two-col .card:last-child {
+  border: 1px solid rgba(0, 229, 200, 0.6);
+
+  box-shadow:
+    0 0 0 1px rgba(0, 229, 200, 0.2),
+    0 10px 30px rgba(0, 229, 200, 0.15);
+}
+/* Shared elevated card system */
+.card{
+   background: linear-gradient(180deg, #020617, #020c1f);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+
+  /* elevation */
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+
+  backdrop-filter: blur(6px);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover lift effect */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.12),
+    0 6px 12px rgba(0, 0, 0, 0.06);
+}
+
+
+.card-title {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #555;
+}
+
+.about-text {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.detail-row {
+  margin-bottom: 12px;
+}
+
+.detail-label {
+  font-size: 12px;
+  color: #777;
+}
+
+.detail-value {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ===============================
+   SKILLS
+=============================== */
+.skills-card {
+  margin-top: 20px;
+   background: linear-gradient(180deg, #020617, #020c1f);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag {
+  background: #eefefe;
+  border: 1px solid #76ffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+/* ===============================
+   RESUME
+=============================== */
+.resume-card {
+  margin-top: 20px;
+   background: linear-gradient(180deg, #020617, #020c1f);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.resume-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+   background: linear-gradient(180deg, #020617, #020c1f);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.resume-meta {
+  flex: 1;
+}
+
+.filename {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.filemeta {
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.resume-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-view {
+  padding: 6px 12px;
+  border: 1px solid #76ffff;
+  background: #eaffff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-replace {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* UPLOAD */
+.upload-zone {
+  border: 2px dashed #ccc;
+  padding: 25px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+/* ===============================
+   MODAL
+=============================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 30px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 600px;
+  border: 1px solid #1e293b;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  font-size: 20px;
+  color: #76ffff;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #94a3b8;
+  font-size: 20px;
+  transition: 0.2s;
+}
+
+.modal-close:hover {
+  color: #ffffff;
+}
+
+.modal-divider {
+  border: 0;
+  height: 1px;
+  background: #1e293b;
+  margin: 20px 0;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  flex: 1;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  background: #020617;
+  color: #ffffff;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #76ffff;
+  box-shadow: 0 0 0 2px rgba(118, 255, 255, 0.2);
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.modal-footer {
+  text-align: right;
+  margin-top: 25px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-save {
+  padding: 10px 20px;
+  background: #76ffff;
+  color: #020617;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(118, 255, 255, 0.3);
+}
+
+.btn-cancel {
+  padding: 10px 20px;
+  border: 1px solid #1e293b;
+  background: transparent;
+  color: #94a3b8;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-cancel:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+/* ===============================
+   RESPONSIVE
+=============================== */
+@media (max-width: 700px) {
+  .two-col {
+    flex-direction: column;
+  }
+
+  nav {
+    padding: 16px 20px;
+  }
+}
+
+  </style>

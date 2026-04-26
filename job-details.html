@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Job Portal | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">JobPortal</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="jobs.html">Jobs</a>
+            <a href="post-job.html">Post Job</a>
+            <a href="profile.html">Profile</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <a href="login.html" class="btn-primary">Login</a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <h1>Find Your Dream Job <em>Faster</em></h1>
+
+        <p>Explore thousands of opportunities and apply instantly.</p>
+
+        <div class="search-bar">
+            <input type="text" id="home-search-title" placeholder="Skills / Job title">
+            <input type="text" id="home-search-location" placeholder="Location">
+            <button onclick="homeSearch()">🔎</button>
+        </div>
+
+        <div class="bg"></div>
+
+    </section>
+
+    <!-- How it works -->
+    <section class="steps">
+        <div class="hiw-bg">
+            <div class="hiw-inner">
+                <h2><em>Easy</em> setup like</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-num">01</div>
+                        <span class="step-icon">📝</span>
+                        <div class="step-title">Create your profile</div>
+                        <div class="step-desc">Set up your profile in minutes. Add your skills, experience, and upload
+                            your resume.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">02</div>
+                        <span class="step-icon">🔍</span>
+                        <div class="step-title">Discover & filter</div>
+                        <div class="step-desc">Browse thousands of curated roles. Filter by salary, location, type, and
+                            category.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">03</div>
+                        <span class="step-icon">🚀</span>
+                        <div class="step-title">Apply with one click</div>
+                        <div class="step-desc">Apply to multiple positions seamlessly. Your profile does the heavy
+                            lifting.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">04</div>
+                        <span class="step-icon">🎉</span>
+                        <div class="step-title">Land your role</div>
+                        <div class="step-desc">Track your applications, get status updates, and celebrate your new
+                            position.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="line-bg">
+            <div class="line-shadow"></div>
+        </div>
+    </section>
+
+    <style>
+        .hiw-bg {
+            background: var(--ink);
+            color: #fff;
+            padding: 0rem 1rem;
+        }
+
+        .hiw-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hiw-inner .section-title {
+            color: #fff;
+        }
+
+        .hiw-inner .section-tag {
+            color: #E8956A;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 70px;
+            margin-top: 2rem;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            position: relative;
+        }
+
+        .step-num {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.08);
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .step-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.6;
+        }
+    </style>
+
+    <!-- PLATFORM PREVIEW -->
+    <section class="platform">
+
+        <h2><em>Seamless</em> Job Application Platform</h2>
+
+        <p>Track and manage all your job applications in one place.</p>
+
+        <img src="images/jobs.png" alt="Platform Preview" width="1400" height="370">
+
+        <div class="line-bg1">
+            <div class="line-shadow1"></div>
+        </div>
+
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="category-section">
+        <h2><em>Browse</em> by Category</h2>
+        <p class="subtitle">Explore jobs across industries</p>
+
+        <div class="category-grid">
+            <div class="card" onclick="goToCategory('Technology')" style="cursor:pointer;">
+                <span class="icon">💻</span>
+                <h3>Technology</h3>
+                <p>142 jobs</p>
+            </div>
+
+            <div class="card" onclick="goToCategory('Design')" style="cursor:pointer;">
+                <span class="icon">🎨</span>
+                <h3>Design</h3>
+                <p>89 jobs</p>
+            </div>
+
+            <div class="card" onclick="goToCategory('Marketing')" style="cursor:pointer;">
+                <span class="icon">📢</span>
+                <h3>Marketing</h3>
+                <p>67 jobs</p>
+            </div>
+
+            <div class="card" onclick="goToCategory('Finance')" style="cursor:pointer;">
+                <span class="icon">💰</span>
+                <h3>Finance</h3>
+                <p>54 jobs</p>
+            </div>
+
+            <div class="card" onclick="goToCategory('Healthcare')" style="cursor:pointer;">
+                <span class="icon">🏥</span>
+                <h3>Healthcare</h3>
+                <p>43 jobs</p>
+            </div>
+
+            <div class="card" onclick="goToCategory('Education')" style="cursor:pointer;">
+                <span class="icon">📚</span>
+                <h3>Education</h3>
+                <p>38 jobs</p>
+            </div>
+
+            <div class="card" onclick="goToCategory('Engineering')" style="cursor:pointer;">
+                <span class="icon">⚙️</span>
+                <h3>Engineering</h3>
+                <p>95 jobs</p>
+            </div>
+
+            <div class="card active" onclick="goToCategory('Sales')" style="cursor:pointer;">
+                <span class="icon">🤝</span>
+                <h3>Sales</h3>
+                <p>71 jobs</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <h2><em>Beyond</em> Remote Ways</h2>
+
+        <div class="feature-list">
+
+            <div class="feature">
+
+                <h3>Track Your Jobs</h3>
+
+                <p>Monitor every application you submit and follow its progress easily.</p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>Discover Jobs</h3>
+
+                <p>Find new opportunities tailored to your skills and preferences.</p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>Easy Apply</h3>
+
+                <p>Apply to multiple jobs quickly with efficient applications.</p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>Post Job</h3>
+
+                <p>Effortlessly post job openings and manage applications.</p>
+
+            </div>
+
+        </div>
+
+        <div class="line-bg2">
+            <div class="line-shadow2"></div>
+        </div>
+
+    </section>
+
+
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+
+        <h2>See What Our Users Have To Say</h2>
+
+        <div class="testimonial-grid">
+
+            <div class="testimonial">
+
+                <h4>Peter H.</h4>
+
+                <p>Founder of XYZ</p>
+
+                <p>This platform helped me apply to jobs faster and track everything easily.</p>
+
+            </div>
+
+
+            <div class="testimonial">
+
+                <h4>Sarah J.</h4>
+
+                <p>Software Developer</p>
+
+                <p>The automation features saved me hours every week.</p>
+
+            </div>
+
+
+            <div class="testimonial">
+
+                <h4>Mike D.</h4>
+
+                <p>Product Manager</p>
+
+                <p>Clean interface and powerful job tracking tools.</p>
+
+            </div>
+
+        </div>
+
+        <div class="line-bg2">
+            <div class="line-shadow2"></div>
+        </div>
+
+    </section>
+
+
+
+    <!-- FAQ -->
+    <section class="faq">
+
+        <h2>FAQs</h2>
+
+        <div class="faq-item">
+
+            <h4>What is JobPortal?</h4>
+
+            <p>It is a platform that helps users find jobs and apply quickly.</p>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <h4>Can recruiters post jobs?</h4>
+
+            <p>Yes, companies and recruiters can post job openings easily.</p>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <h4>Is it free for job seekers?</h4>
+
+            <p>Yes, job seekers can browse and apply to jobs for free.</p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h3>JobPortal</h3>
+
+                <p>Helping professionals find better career opportunities.</p>
+
+            </div>
+
+
+            <div>
+
+                <h4>Quick Links</h4>
+
+                <a href="#">About Us</a>
+                <a href="#">Jobs</a>
+                <a href="#">Features</a>
+                <a href="#">Contact</a>
+
+            </div>
+
+
+            <div>
+
+                <h4>Resources</h4>
+
+                <a href="#">FAQ</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+
+            </div>
+
+        </div>
+
+        <p class="copyright">© 2026 JobPortal. All rights reserved.</p>
+
+    </footer>
+
+    <script>
+        function homeSearch() {
+            const title = document.getElementById('home-search-title').value;
+            const loc = document.getElementById('home-search-location').value;
+            window.location.href = `jobs.html?title=${encodeURIComponent(title)}&location=${encodeURIComponent(loc)}`;
+        }
+        function goToCategory(cat) {
+            window.location.href = `jobs.html?category=${encodeURIComponent(cat)}`;
+        }
+    </script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

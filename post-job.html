@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Job Portal | Post Job</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">JobPortal</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="jobs.html">Jobs</a>
+            <a href="post-job.html">Post Job</a>
+            <a href="profile.html">Profile</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <a href="login.html" class="btn-primary">Login</a>
+
+    </nav>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>Post a New Job</h1>
+      <p>Reach thousands of qualified candidates. Fill in the details below.</p>
+    </div>
+  </div>
+
+        <form id="post-form" onsubmit="submitPostJob(event)" novalidate>
+
+            <div class="form-card1">
+                <h3>📋 Basic Information</h3>
+                <div class="form-group">
+                    <label>Job Title *</label>
+                    <input type="text" id="pj-title" placeholder="e.g. Senior Software Engineer">
+                    <div class="error-msg" id="pj-title-err">Please enter a job title.</div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Company Name *</label>
+                        <input type="text" id="pj-company" placeholder="Your company name">
+                        <div class="error-msg" id="pj-company-err">Please enter a company name.</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Industry</label>
+                        <select>
+                            <option value="">Select industry</option>
+                            <option>Technology</option>
+                            <option>Finance</option>
+                            <option>Healthcare</option>
+                            <option>Education</option>
+                            <option>Marketing</option>
+                            <option>Design</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Job Category *</label>
+                        <select id="pj-category">
+                            <option value="">Select category</option>
+                            <option>Engineering</option>
+                            <option>Design</option>
+                            <option>Marketing</option>
+                            <option>Sales</option>
+                            <option>Product</option>
+                            <option>Data & AI</option>
+                            <option>Finance</option>
+                            <option>Legal</option>
+                        </select>
+                        <div class="error-msg" id="pj-category-err">Please select a category.</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Employment Type *</label>
+                        <select id="pj-type">
+                            <option value="">Select type</option>
+                            <option>Full-time</option>
+                            <option>Part-time</option>
+                            <option>Contract</option>
+                            <option>Freelance</option>
+                            <option>Internship</option>
+                        </select>
+                        <div class="error-msg" id="pj-type-err">Please select an employment type.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3>📍 Location & Compensation</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Work Mode</label>
+                        <select>
+                            <option>Remote</option>
+                            <option>On-site</option>
+                            <option>Hybrid</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location 📍</label>
+                        <div class="input-wrapper">
+                            <input type="text" placeholder="City, Country">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Min Salary ($/yr)</label>
+                        <input type="number" id="pj-sal-min" placeholder="e.g. 80000">
+                    </div>
+                    <div class="form-group">
+                        <label>Max Salary ($/yr)</label>
+                        <input type="number" id="pj-sal-max" placeholder="e.g. 120000">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3>📝 Job Description</h3>
+                <div class="form-group">
+                    <label>About the Role *</label>
+                    <textarea id="pj-desc"
+                        placeholder="Describe the role, responsibilities, and what makes it great…"></textarea>
+                    <div class="error-msg" id="pj-desc-err">Please add a description (at least 50 characters).</div>
+                </div>
+                <div class="form-group">
+                    <label>Requirements</label>
+                    <textarea placeholder="List the key requirements and qualifications…"></textarea>
+                </div>
+                <div class="form-group">
+    <label>Skills Required</label>
+
+    <div class="tags-input-wrapper" id="skills-wrapper">
+        <input type="text"
+            class="tags-input-field"
+            id="skill-input"
+            placeholder="Type role (e.g. web developer, marketing)"
+            oninput="handleSkillInput()"
+            onkeydown="addTag(event)">
+    </div>
+
+    <div id="skill-suggestions" class="suggestions-box"></div>
+
+   
+</div>
+
+<div id="skill-suggestions" class="suggestions-box"></div>
+                       
+                    <div class="tags-hint">Press Enter or comma to add a skill tag</div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3>📬 Application Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Application Email</label>
+                        <input type="email" id="pj-email" placeholder="hr@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Application Deadline</label>
+                        <input type="text" placeholder="e.g. Dec 31, 2025">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Company Website</label>
+                    <input type="url" placeholder="https://company.com">
+                </div>
+            </div>
+
+            <div class="form-submit-row">
+                <button type="submit" class="btn-primary">Publish Job Listing</button>
+                <button type="button" class="btn-primary">Save as Draft</button>
+                <span class="form-required-note">* Required fields</span>
+            </div>
+
+        </form>
+    </div>
+    </div>
+
+<style>
+
+    #post-form {
+    max-width: 900px;   /* control total form width */
+    margin: 0 auto;     /* center it */
+}
+:root {
+    --primary: #76ffff;
+    --primary-soft: rgba(118, 255, 255, 0.15);
+    --bg: #020617;
+    --bg2: #020c1f;
+    --surface: #0f172a;
+    --surface-light: #111c36;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, var(--bg), var(--bg2));
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.page-header {
+  background:
+        /* LEFT streaks */
+          linear-gradient(135deg, rgba(118, 255, 255, 0.5) 0%, transparent 30%),
+        linear-gradient(135deg, rgba(0,200,200,0.7) 10%, transparent 50%),
+
+        /* RIGHT streaks */
+        linear-gradient(315deg, rgba(118,255,255,0.5) 0%, transparent 30%),
+        linear-gradient(315deg, rgba(0,200,200,0.7) 10%, transparent 50%),
+
+        /* DOT TEXTURE LEFT */
+        radial-gradient(circle at 20% 30%, rgba(118,255,255,0.2) 1px, transparent 1px),
+
+        /* DOT TEXTURE RIGHT */
+        radial-gradient(circle at 80% 70%, rgba(118,255,255,0.2) 1px, transparent 1px),
+
+        /* BASE DARK CYAN */
+        linear-gradient(180deg, #031b1f 0%, #020617 100%);
+
+    background-size:
+        400px 400px,
+        500px 500px,
+        400px 400px,
+        500px 500px,
+        6px 6px,
+        6px 6px,
+        cover;
+
+    background-position:
+        left top,
+        left top,
+        right bottom,
+        right bottom,
+        left top,
+        right bottom,
+        center;
+
+    background-repeat:
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        repeat,
+        repeat,
+        no-repeat;
+  padding: 70px 90px;
+}
+
+.page-header-inner h1 {
+  color: #ffffff;
+  font-size: 44px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.page-header-inner p {
+  color: #cfcfcf;
+  font-size: 16px;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.container {
+    padding: 40px 60px;
+}
+
+/* BUTTON */
+.btn {
+    background: var(--primary);
+    color: #000;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* INPUT */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: white;
+    margin-top: 10px;
+}
+
+/* CARD */
+.card {
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+/* RUNNING BORDER */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.2px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(120deg, transparent, var(--primary), transparent, var(--primary), transparent);
+    background-size: 300% 300%;
+    opacity: 0;
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.card:hover::before {
+    opacity: 1;
+    animation: borderRun 6s linear infinite;
+}
+
+@keyframes borderRun {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+/* GRID */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* TEXT */
+h1, h2, h3 {
+    margin-bottom: 10px;
+}
+
+p {
+    color: var(--muted);
+}
+
+.post-container {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+textarea {
+    min-height: 120px;
+}
+
+/* TAG INPUT */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    background: var(--primary-soft);
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.post-job-layout {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem;
+    flex: 1;
+}
+
+.post-job-header {
+    margin-bottom: 2rem;
+}
+
+.post-job-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.375rem;
+}
+
+.post-job-header p {
+    color: var(--muted);
+}
+
+.form-card1 {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+}
+
+.form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-bottom: 1rem;
+}
+
+.form-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: -0.01em;
+}
+
+.form-submit-row {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.btn-primary {
+    background: #020617;
+    padding: 15px 18px;
+    border: 2px solid#76ffff;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #76ffff;
+    color:#000000;
+}
+
+.form-required-note {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin-left: auto;
+}
+
+/* TAGS INPUT ADVANCED */
+.tags-input-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    padding: 0.5rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+    align-items: center;
+    cursor: text;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    background: var(--surface);
+}
+
+.tags-input-wrapper:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(118, 255, 255, 0.10);
+}
+
+.tag-chip {
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 0.2rem 0.625rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.suggestions-box {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.suggestion-chip {
+    background: rgba(118,255,255,0.1);
+    color: #76ffff;
+    padding: 6px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.suggestion-chip:hover {
+    background: #76ffff;
+    color: black;
+}
+</style>
+<script src="js/auth.js"></script>
